@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyan-50: #fff7ed;
+  --color-cyan-100: #ffedd5;
+  --color-cyan-200: #fed7aa;
+  --color-cyan-300: #fdba74;
+  --color-cyan-400: #fb923c;
+  --color-cyan-500: #f97316;
+  --color-cyan-600: #ea580c;
+  --color-cyan-700: #c2410c;
+  --color-cyan-800: #9a3412;
+}
+
+:root {
+  --text: #33465a;
+  --text-h: #152b43;
+  --bg: #f3f7fb;
+  --border: #dce5ef;
+  --code-bg: #eef3f8;
+  --accent: #f58220;
+  --accent-bg: rgba(245, 130, 32, 0.1);
+  --accent-border: rgba(245, 130, 32, 0.5);
+  --social-bg: rgba(238, 243, 248, 0.7);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --heading: 'Aptos Display', 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/150% var(--sans);
+  letter-spacing: 0;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: 0;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: white;
+  outline: none;
+}
+.input:focus {
+  border-color: #f58220;
+  box-shadow: 0 0 0 3px rgba(245, 130, 32, .14);
+}
+textarea.input {
+  height: auto;
+  padding-top: 12px;
+}
+.demo-btn {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+.demo-btn:hover {
+  border-color: #f58220;
+  background: #fff7ed;
+}
+.search-box {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.search-box input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(245, 130, 32, 0.35);
+  outline-offset: 2px;
+}
+
+[class~="bg-[#10233f]"] {
+  background-color: #0b4f8a;
+}
+
+[class~="text-[#10233f]"] {
+  color: #0b4f8a;
+}
+
+[class~="hover:bg-[#183252]"]:hover {
+  background-color: #083d6a;
+}
+
+@media (max-width: 640px) {
+  main section > .overflow-hidden {
+    overflow-x: auto;
+  }
+
+  main section > .overflow-hidden > table {
+    min-width: 34rem;
+  }
+}

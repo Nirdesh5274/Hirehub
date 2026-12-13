@@ -1,0 +1,1 @@
+Planning preview generated for HireHub. The parent plan view watches manifest.json and each pending slug HTML file.
