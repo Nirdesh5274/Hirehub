@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { BriefcaseBusiness } from 'lucide-react'
-import type { Application, AuthUser, Job, ProfileDraft } from './types'
+import type { Application, AuthUser, Job, OfferDraft, ProfileDraft } from './types'
 import { Navbar, CandidateJobs, CandidateDashboard, RecruiterWorkspace, Kanban, AdminPage, AdvancedJobModal, ApplyModal, ScheduleModal } from './roleViews'
 import ProfilePage from './ProfilePage'
+import OfferModal from './OfferModal'
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const api = axios.create({ baseURL: `${API}/api` })
@@ -19,6 +20,7 @@ function App() {
   const [showNotifications,setShowNotifications] = useState(false)
   const [showJob,setShowJob] = useState(false)
   const [showSchedule,setShowSchedule] = useState<Application|null>(null)
+  const [offerApplication,setOfferApplication] = useState<Application|null>(null)
   const [applyJob,setApplyJob] = useState<Job|null>(null)
   const [resume,setResume] = useState<File|null>(null)
   const [toast,setToast] = useState('')
@@ -55,20 +57,23 @@ function App() {
     <Navbar user={auth.user} page={page} setPage={setPage} logout={logout} unread={unread} showNotifications={showNotifications} setShowNotifications={setShowNotifications} notifications={notifications} onRead={async()=>{await api.patch('/notifications/read');setUnread(0);setNotifications(n=>n.map(x=>({...x,isRead:true})))}} />
     {toast&&<div className="fixed bottom-6 right-6 z-50 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-xl">{toast}</div>}
     {auth.user.role==='candidate'&&(page==='jobs'||page==='saved')&&<CandidateJobs jobs={page==='saved'?savedJobs:jobs} filters={filters} setFilters={setFilters} applications={applications} onApply={setApplyJob} sort={sort} setSort={setSort} savedJobIds={savedJobs.map(job=>job._id)} onToggleSave={toggleSavedJob} savedOnly={page==='saved'}/>}
-    {auth.user.role==='candidate'&&page==='applications'&&<CandidateDashboard applications={applications} onWithdraw={withdrawApplication}/>} 
+    {auth.user.role==='candidate'&&page==='applications'&&<CandidateDashboard applications={applications} onWithdraw={withdrawApplication} onOfferDecision={respondToOffer}/>}
     {page==='profile'&&<ProfilePage user={auth.user} onSave={saveProfile}/>}
     {auth.user.role==='recruiter'&&page==='jobs'&&<RecruiterWorkspace jobs={jobs} metrics={recruiterMetrics} onCreate={()=>setShowJob(true)} onEdit={setEditJob} onStatus={toggleJobStatus} onDelete={deleteRecruiterJob}/> }
-    {auth.user.role==='recruiter'&&page==='pipeline'&&<Kanban applications={applications} onMove={async(app,stage)=>{await moveStage(app,stage);if(stage==='Interview')setShowSchedule(app)}} onReview={saveApplicationReview}/>}
+    {auth.user.role==='recruiter'&&page==='pipeline'&&<Kanban applications={applications} onMove={async(app,stage)=>{if(stage==='Offer'){setOfferApplication(app);return}if(stage==='Hired'){setToast('Candidates move to Hired after accepting an offer');return}await moveStage(app,stage);if(stage==='Interview')setShowSchedule(app)}} onReview={saveApplicationReview} onCreateOffer={setOfferApplication}/>}
     {auth.user.role==='admin'&&<AdminPage metrics={metrics} users={adminUsers} jobs={jobs} onDeleteUser={deleteUser} onDeleteJob={deleteJob}/> }
     {showJob&&<AdvancedJobModal onClose={()=>setShowJob(false)} onSaved={payload=>saveJob(payload)} />}
     {editJob&&<AdvancedJobModal job={editJob} onClose={()=>setEditJob(null)} onSaved={payload=>saveJob(payload,editJob._id)} />}
     {applyJob&&<ApplyModal job={applyJob} resume={resume} setResume={setResume} onClose={()=>{setApplyJob(null);setResume(null)}} onSubmit={apply}/>} 
     {showSchedule&&<ScheduleModal app={showSchedule} onClose={()=>setShowSchedule(null)} onSave={schedule}/>} 
+    {offerApplication&&<OfferModal key={offerApplication._id} app={offerApplication} onClose={()=>setOfferApplication(null)} onSave={sendOffer}/>}
   </div>
 
   async function apply(){if(!applyJob||!resume)return setToast('Choose a PDF resume');const form=new FormData();form.append('resume',resume);try{await api.post(`/applications/${applyJob._id}`,form,{headers:{'Content-Type':'multipart/form-data'}});setApplyJob(null);setResume(null);setToast('Application submitted');await loadMine()}catch(e){notifyError(e)}}
   async function moveStage(app:Application,stage:string){const previous=app.stage;app.stage=stage;setApplications(list=>list.map(x=>x._id===app._id?{...x,stage}:x));try{await api.patch(`/applications/${app._id}/stage`,{stage})}catch(e){app.stage=previous;await loadRecruiterApps();notifyError(e)}}
   async function saveApplicationReview(app:Application,note:string,rating:number|null){try{const {data}=await api.patch(`/applications/${app._id}/review`,{reviewNote:note,rating});setApplications(list=>list.map(item=>item._id===app._id?{...item,...data}:item));setToast('Review saved')}catch(e){notifyError(e)}}
+  async function sendOffer(offer:OfferDraft){if(!offerApplication)return;try{await api.patch(`/applications/${offerApplication._id}/offer`,offer);setOfferApplication(null);await loadRecruiterApps();setToast(`Offer sent to ${offerApplication.candidate.name}`)}catch(e){notifyError(e)}}
+  async function respondToOffer(application:Application,decision:'Accepted'|'Declined'){if(decision==='Declined'&&!window.confirm('Decline this offer? This will move the application to Rejected.'))return;try{await api.patch(`/applications/${application._id}/offer/decision`,{decision});await loadMine();setToast(decision==='Accepted'?'Offer accepted. You are marked as Hired!':'Offer declined')}catch(e){notifyError(e)}}
   async function schedule(data:{date:string;time:string;meetingLink:string}){if(!showSchedule)return;try{await api.patch(`/applications/${showSchedule._id}/interview`,data);setShowSchedule(null);await loadRecruiterApps();setToast('Interview scheduled')}catch(e){notifyError(e)}}
   async function deleteUser(id:string){try{await api.delete(`/admin/users/${id}`);await loadAdmin()}catch(e){notifyError(e)}}
   async function deleteJob(id:string){try{await api.delete(`/jobs/${id}`);await loadAdmin()}catch(e){notifyError(e)}}
