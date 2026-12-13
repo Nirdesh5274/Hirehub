@@ -1,32 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cyan-50: #fff7ed;
-  --color-cyan-100: #ffedd5;
-  --color-cyan-200: #fed7aa;
-  --color-cyan-300: #fdba74;
-  --color-cyan-400: #fb923c;
-  --color-cyan-500: #f97316;
-  --color-cyan-600: #ea580c;
-  --color-cyan-700: #c2410c;
-  --color-cyan-800: #9a3412;
+  --color-cyan-50: #eef2ff;
+  --color-cyan-100: #e0e7ff;
+  --color-cyan-200: #c7d2fe;
+  --color-cyan-300: #a5b4fc;
+  --color-cyan-400: #818cf8;
+  --color-cyan-500: #6366f1;
+  --color-cyan-600: #4f46e5;
+  --color-cyan-700: #4338ca;
+  --color-cyan-800: #3730a3;
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
 }
 
 :root {
-  --text: #33465a;
-  --text-h: #152b43;
-  --bg: #f3f7fb;
-  --border: #dce5ef;
-  --code-bg: #eef3f8;
-  --accent: #f58220;
-  --accent-bg: rgba(245, 130, 32, 0.1);
-  --accent-border: rgba(245, 130, 32, 0.5);
-  --social-bg: rgba(238, 243, 248, 0.7);
+  --text: #52525b;
+  --text-h: #09090b;
+  --bg: #fafafa;
+  --border: rgba(228, 228, 231, 0.9);
+  --code-bg: #f4f4f5;
+  --accent: #4f46e5;
+  --accent-bg: rgba(79, 70, 229, 0.08);
+  --accent-border: rgba(79, 70, 229, 0.4);
+  --social-bg: rgba(244, 244, 245, 0.75);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
-  --heading: 'Aptos Display', 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --sans: 'Inter', sans-serif;
+  --heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 16px/150% var(--sans);
@@ -67,25 +78,15 @@ h2 {
   font-weight: 700;
   color: inherit;
   letter-spacing: 0;
+  margin: 0;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: 0;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: inherit;
 }
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: 0;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: inherit;
+  line-height: inherit;
 }
 p {
   margin: 0;
@@ -108,40 +109,40 @@ code {
 
 .input {
   width: 100%;
-  height: 48px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  height: 40px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
   padding: 0 12px;
-  background: white;
+  background: #fff;
   outline: none;
 }
 .input:focus {
-  border-color: #f58220;
-  box-shadow: 0 0 0 3px rgba(245, 130, 32, .14);
+  border-color: #18181b;
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, .1);
 }
 textarea.input {
   height: auto;
   padding-top: 12px;
 }
 .demo-btn {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px 4px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 8px 4px;
   font-size: 13px;
   font-weight: 700;
-  color: #334155;
+  color: #3f3f46;
 }
 .demo-btn:hover {
-  border-color: #f58220;
-  background: #fff7ed;
+  border-color: #a1a1aa;
+  background: #f4f4f5;
 }
 .search-box {
-  height: 48px;
+  height: 40px;
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
   padding: 0 12px;
 }
 .search-box input {
@@ -161,25 +162,37 @@ button {
   cursor: pointer;
 }
 
+button.rounded-lg,
+button.rounded-xl,
+button.rounded-2xl,
+a.rounded-lg {
+  border-radius: 6px;
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(245, 130, 32, 0.35);
+  outline: 3px solid rgba(79, 70, 229, 0.28);
   outline-offset: 2px;
 }
 
 [class~="bg-[#10233f]"] {
-  background-color: #0b4f8a;
+  background-color: #18181b;
 }
 
 [class~="text-[#10233f]"] {
-  color: #0b4f8a;
+  color: #18181b;
 }
 
 [class~="hover:bg-[#183252]"]:hover {
-  background-color: #083d6a;
+  background-color: #27272a;
+}
+
+.auth-grid {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.18) 0.7px, transparent 0.7px);
+  background-size: 20px 20px;
 }
 
 @media (max-width: 640px) {
